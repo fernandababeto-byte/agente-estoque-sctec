@@ -1,0 +1,119 @@
+{
+  "updatedAt": "2026-11-27T10:25:45.705Z",
+  "createdAt": "2026-11-27T10:25:45.705Z",
+  "id": "TriagemEstoque01",
+  "name": "Triagem de reposição",
+  "description": null,
+  "active": false,
+  "isArchived": false,
+  "nodes": [
+    {
+      "id": "7e9a986f-9c13-43f9-9db0-6873b1d39571",
+      "name": "Iniciar verificação",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "47fa0f0e-8d6a-4ba3-bef9-b1cabd188956",
+      "name": "Consultar agente Python",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        240,
+        0
+      ],
+      "parameters": {
+        "url": "http://127.0.0.1:8100/analisar",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "pergunta",
+              "value": "Qual é o saldo do PRD-001?"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 70000
+        }
+      }
+    },
+    {
+      "id": "a6eb9e6c-f311-4609-bbed-a7f436a3df62",
+      "name": "Preparar triagem",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        480,
+        0
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "e0f58b51-b9ba-48b3-adce-203a91490b61",
+              "name": "prioridade",
+              "value": "={{ $json.situacao === 'esgotado' ? 'urgente' : $json.situacao === 'baixo' ? 'revisar reposição' : $json.situacao === 'disponível' ? 'rotina' : 'verificar consulta' }}",
+              "type": "string"
+            },
+            {
+              "id": "e25428f0-9430-455e-a831-d7f2ba5d9f9c",
+              "name": "codigo",
+              "value": "={{ $json.codigo || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "993f35e3-19b7-4d41-8796-2b8a08b98706",
+              "name": "justificativa",
+              "value": "={{ $json.resposta }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      }
+    }
+  ],
+  "connections": {
+    "Iniciar verificação": {
+      "main": [
+        [
+          {
+            "node": "Consultar agente Python",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Consultar agente Python": {
+      "main": [
+        [
+          {
+            "node": "Preparar triagem",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "staticData": null,
+  "meta": null,
+  "nodeGroups": [],
+  "pinData": null,
+  "versionId": "8f1d5720-27b7-4048-9c1e-a80c34585465",
+  "activeVersionId": null,
+  "versionCounter": 1,
+  "triggerCount": 0,
+  "sourceWorkflowId": null,
+  "tags": []
+}
