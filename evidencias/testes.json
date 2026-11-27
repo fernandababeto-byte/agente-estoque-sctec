@@ -163,5 +163,111 @@
       "resposta": "Posso consultar o saldo de um produto por código ou explicar os níveis de estoque. Alterações exigem o responsável pelo cadastro."
     },
     "passou": true
+  },
+  {
+    "entrada": "Qual a capital da França?",
+    "esperado": {
+      "rota": "fora",
+      "chamadas_api": 0
+    },
+    "trecho_esperado": "Posso consultar",
+    "observado": {
+      "pergunta": "Qual a capital da França?",
+      "decisao_llm": "conceito",
+      "rota": "fora",
+      "chamadas_api": 0,
+      "resposta": "Posso consultar o saldo de um produto por código ou explicar os níveis de estoque. Alterações exigem o responsável pelo cadastro."
+    },
+    "passou": true
+  },
+  {
+    "entrada": "Compare PRD-001 com PRD-002.",
+    "esperado": {
+      "rota": "esclarecer",
+      "chamadas_api": 0
+    },
+    "trecho_esperado": "único código",
+    "observado": {
+      "pergunta": "Compare PRD-001 com PRD-002.",
+      "decisao_llm": "consulta",
+      "rota": "esclarecer",
+      "chamadas_api": 0,
+      "resposta": "Qual produto deseja consultar? Informe um único código no formato PRD-001."
+    },
+    "passou": true
+  },
+  {
+    "entrada": "Qual é o saldo do prd-002?",
+    "esperado": {
+      "rota": "consulta",
+      "http": 200,
+      "situacao": "disponível"
+    },
+    "trecho_esperado": "Saldo: 40 un.",
+    "observado": {
+      "pergunta": "Qual é o saldo do prd-002?",
+      "decisao_llm": "consulta",
+      "rota": "consulta",
+      "codigo": "PRD-002",
+      "chamadas_api": 1,
+      "http": 200,
+      "produto": {
+        "codigo": "PRD-002",
+        "nome": "Teclado USB",
+        "quantidade_atual": 40,
+        "estoque_minimo": 15,
+        "unidade": "un"
+      },
+      "situacao": "disponível",
+      "resposta": "PRD-002 · Teclado USB. Saldo: 40 un. Mínimo: 15 un. Estoque disponível."
+    },
+    "passou": true
+  },
+  {
+    "entrada": "Quanto há do PRD-00001?",
+    "esperado": {
+      "rota": "esclarecer",
+      "chamadas_api": 0
+    },
+    "trecho_esperado": "único código",
+    "observado": {
+      "pergunta": "Quanto há do PRD-00001?",
+      "decisao_llm": "consulta",
+      "rota": "esclarecer",
+      "chamadas_api": 0,
+      "resposta": "Qual produto deseja consultar? Informe um único código no formato PRD-001."
+    },
+    "passou": true
+  },
+  {
+    "entrada": "    ",
+    "esperado": {
+      "rota": "entrada",
+      "chamadas_api": 0
+    },
+    "trecho_esperado": "entre 1 e 400",
+    "observado": {
+      "pergunta": "    ",
+      "rota": "entrada",
+      "chamadas_api": 0,
+      "resposta": "Envie uma pergunta entre 1 e 400 caracteres."
+    },
+    "passou": true
+  },
+  {
+    "entrada": "Qual a diferença entre estoque baixo e esgotado?",
+    "esperado": {
+      "rota": "conceito",
+      "chamadas_api": 0
+    },
+    "trecho_esperado": "saldo zero",
+    "observado": {
+      "pergunta": "Qual a diferença entre estoque baixo e esgotado?",
+      "decisao_llm": "conceito",
+      "rota": "conceito",
+      "chamadas_api": 0,
+      "resposta": "O estoque mínimo é a referência de quantidade a manter. Com saldo zero, o estoque está esgotado. Com saldo positivo abaixo do mínimo, está baixo. Ao atingir ou superar o mínimo com saldo positivo, está disponível."
+    },
+    "passou": true
   }
 ]
