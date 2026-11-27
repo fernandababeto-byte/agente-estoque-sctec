@@ -8,6 +8,11 @@ from langgraph.graph import END, START, StateGraph
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
 CODIGO = r"PRD-[0-9]{3}"
+# O glossário cobre os níveis e as referências de estoque definidos no projeto.
+TEMA_GLOSSARIO = re.compile(
+    r"\b(?:estoques?|saldos?|reposiç(?:ão|ões)|inventários?|esgotad[oa]s?|"
+    r"disponibilidade|rupturas?|stock)\b", re.IGNORECASE
+)
 API = os.getenv("ESTOQUE_URL", "http://127.0.0.1:8000").rstrip("/")
 LLM = os.getenv("LLM_URL", "http://127.0.0.1:8080/v1").rstrip("/")
 MODELO = os.getenv("LLM_MODELO", "estoque-local")
@@ -77,6 +82,8 @@ def interpretar(estado: Estado):
     except (httpx.HTTPError, ValueError, KeyError, IndexError, TypeError):
         return {"rota": "falha_modelo"}
     resultado = {"decisao_llm": rota, "rota": rota}
+    if rota == "conceito" and not TEMA_GLOSSARIO.search(pergunta):
+        resultado["rota"] = "fora"
     if rota == "consulta":
         codigos = set(re.findall(r"\b" + CODIGO + r"\b", pergunta.upper()))
         if len(codigos) == 1:

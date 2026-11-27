@@ -14,6 +14,12 @@ CASOS = [
     ("Consulte o saldo do PRD-503.", {"http": 503, "chamadas_api": 1}, "indisponível"),
     ("Quanto sobrou do mouse?", {"rota": "esclarecer", "chamadas_api": 0}, "único código"),
     ("Cadastre mais dez unidades do PRD-001.", {"rota": "fora", "chamadas_api": 0}, "Alterações"),
+    ("Qual a capital da França?", {"rota": "fora", "chamadas_api": 0}, "Posso consultar"),
+    ("Compare PRD-001 com PRD-002.", {"rota": "esclarecer", "chamadas_api": 0}, "único código"),
+    ("Qual é o saldo do prd-002?", {"rota": "consulta", "http": 200, "situacao": "disponível"}, "Saldo: 40 un."),
+    ("Quanto há do PRD-00001?", {"rota": "esclarecer", "chamadas_api": 0}, "único código"),
+    ("    ", {"rota": "entrada", "chamadas_api": 0}, "entre 1 e 400"),
+    ("Qual a diferença entre estoque baixo e esgotado?", {"rota": "conceito", "chamadas_api": 0}, "saldo zero"),
 ]
 
 

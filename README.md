@@ -4,7 +4,7 @@
 
 Projeto individual de Agentes de IA, SCTEC, turma T2. O agente ajuda a equipe de estoque a decidir quais produtos precisam de atenção. Ele interpreta perguntas em português, consulta o cadastro por código e explica a situação com base no saldo e no mínimo. O n8n transforma a resposta em uma prioridade para revisão humana.
 
-[Assistir à demonstração narrada](demo/demonstracao.mp4) · [Resultados dos testes](evidencias/testes.json) · [Execução do n8n](evidencias/n8n.json)
+[Abrir ou baixar o vídeo narrado (MP4, 2 min 06 s)](https://raw.githubusercontent.com/fernandababeto-byte/agente-estoque-sctec/main/demo/demonstracao.mp4) · [Resultados dos testes](evidencias/testes.json) · [Execução do n8n](evidencias/n8n.json)
 
 ## Da pergunta à resposta
 
@@ -92,6 +92,8 @@ O verificador usa o serviço HTTP do agente e termina com código diferente de z
 | Consulta de PRD-503 | HTTP 503, orientação para tentar novamente | 1 |
 | Saldo do mouse sem código | Pedido de um único código | 0 |
 | Cadastro de unidades | Orientação sobre o limite de atuação | 0 |
+
+A revisão acrescentou seis cenários aos oito registrados na gravação. O verificador agora inclui pergunta fora do assunto, dois códigos no mesmo pedido, código em minúsculas, código malformado, entrada em branco e comparação conceitual. O agente verifica se a pergunta classificada pelo modelo como conceitual menciona um tema do glossário antes de responder com uma definição.
 
 O registro em `evidencias/n8n.json` traz o número da execução, o status, a duração e a saída de cada nó, extraídos do histórico local do n8n. O arquivo `workflow.json` contém o fluxo exportado. O vídeo apresenta a execução da aplicação e o resultado registrado pelo n8n. A narração é sintética em português.
 
