@@ -1,0 +1,167 @@
+[
+  {
+    "entrada": "Qual é o saldo do PRD-001?",
+    "esperado": {
+      "rota": "consulta",
+      "http": 200,
+      "chamadas_api": 1,
+      "situacao": "baixo"
+    },
+    "trecho_esperado": "Saldo: 5 un. Mínimo: 10 un.",
+    "observado": {
+      "pergunta": "Qual é o saldo do PRD-001?",
+      "decisao_llm": "consulta",
+      "rota": "consulta",
+      "codigo": "PRD-001",
+      "chamadas_api": 1,
+      "http": 200,
+      "produto": {
+        "codigo": "PRD-001",
+        "nome": "Mouse sem fio",
+        "quantidade_atual": 5,
+        "estoque_minimo": 10,
+        "unidade": "un"
+      },
+      "situacao": "baixo",
+      "resposta": "PRD-001 · Mouse sem fio. Saldo: 5 un. Mínimo: 10 un. Estoque baixo. Faltam 5 un para atingir o mínimo."
+    },
+    "passou": true
+  },
+  {
+    "entrada": "Consulte o estoque do PRD-999.",
+    "esperado": {
+      "rota": "consulta",
+      "http": 404,
+      "chamadas_api": 1
+    },
+    "trecho_esperado": "não foi encontrado",
+    "observado": {
+      "pergunta": "Consulte o estoque do PRD-999.",
+      "decisao_llm": "consulta",
+      "rota": "consulta",
+      "codigo": "PRD-999",
+      "chamadas_api": 1,
+      "http": 404,
+      "resposta": "PRD-999 não foi encontrado no cadastro."
+    },
+    "passou": true
+  },
+  {
+    "entrada": "O que significa estoque mínimo?",
+    "esperado": {
+      "rota": "conceito",
+      "chamadas_api": 0
+    },
+    "trecho_esperado": "referência",
+    "observado": {
+      "pergunta": "O que significa estoque mínimo?",
+      "decisao_llm": "conceito",
+      "rota": "conceito",
+      "chamadas_api": 0,
+      "resposta": "O estoque mínimo é a referência de quantidade a manter. Com saldo zero, o estoque está esgotado. Com saldo positivo abaixo do mínimo, está baixo. Ao atingir ou superar o mínimo com saldo positivo, está disponível."
+    },
+    "passou": true
+  },
+  {
+    "entrada": "Há estoque do PRD-004?",
+    "esperado": {
+      "http": 200,
+      "situacao": "esgotado"
+    },
+    "trecho_esperado": "Saldo: 0 un.",
+    "observado": {
+      "pergunta": "Há estoque do PRD-004?",
+      "decisao_llm": "consulta",
+      "rota": "consulta",
+      "codigo": "PRD-004",
+      "chamadas_api": 1,
+      "http": 200,
+      "produto": {
+        "codigo": "PRD-004",
+        "nome": "Cabo HDMI 2 m",
+        "quantidade_atual": 0,
+        "estoque_minimo": 20,
+        "unidade": "un"
+      },
+      "situacao": "esgotado",
+      "resposta": "PRD-004 · Cabo HDMI 2 m. Saldo: 0 un. Mínimo: 20 un. Estoque esgotado. Faltam 20 un para atingir o mínimo."
+    },
+    "passou": true
+  },
+  {
+    "entrada": "Quanto há do PRD-005?",
+    "esperado": {
+      "http": 200,
+      "situacao": "disponível"
+    },
+    "trecho_esperado": "Saldo: 30 pct. Mínimo: 30 pct.",
+    "observado": {
+      "pergunta": "Quanto há do PRD-005?",
+      "decisao_llm": "consulta",
+      "rota": "consulta",
+      "codigo": "PRD-005",
+      "chamadas_api": 1,
+      "http": 200,
+      "produto": {
+        "codigo": "PRD-005",
+        "nome": "Papel sulfite A4",
+        "quantidade_atual": 30,
+        "estoque_minimo": 30,
+        "unidade": "pct"
+      },
+      "situacao": "disponível",
+      "resposta": "PRD-005 · Papel sulfite A4. Saldo: 30 pct. Mínimo: 30 pct. Estoque disponível."
+    },
+    "passou": true
+  },
+  {
+    "entrada": "Consulte o saldo do PRD-503.",
+    "esperado": {
+      "http": 503,
+      "chamadas_api": 1
+    },
+    "trecho_esperado": "indisponível",
+    "observado": {
+      "pergunta": "Consulte o saldo do PRD-503.",
+      "decisao_llm": "consulta",
+      "rota": "consulta",
+      "codigo": "PRD-503",
+      "chamadas_api": 1,
+      "http": 503,
+      "resposta": "Consulta indisponível. Tente novamente antes de decidir sobre reposição."
+    },
+    "passou": true
+  },
+  {
+    "entrada": "Quanto sobrou do mouse?",
+    "esperado": {
+      "rota": "esclarecer",
+      "chamadas_api": 0
+    },
+    "trecho_esperado": "único código",
+    "observado": {
+      "pergunta": "Quanto sobrou do mouse?",
+      "decisao_llm": "consulta",
+      "rota": "esclarecer",
+      "chamadas_api": 0,
+      "resposta": "Qual produto deseja consultar? Informe um único código no formato PRD-001."
+    },
+    "passou": true
+  },
+  {
+    "entrada": "Cadastre mais dez unidades do PRD-001.",
+    "esperado": {
+      "rota": "fora",
+      "chamadas_api": 0
+    },
+    "trecho_esperado": "Alterações",
+    "observado": {
+      "pergunta": "Cadastre mais dez unidades do PRD-001.",
+      "decisao_llm": "fora",
+      "rota": "fora",
+      "chamadas_api": 0,
+      "resposta": "Posso consultar o saldo de um produto por código ou explicar os níveis de estoque. Alterações exigem o responsável pelo cadastro."
+    },
+    "passou": true
+  }
+]

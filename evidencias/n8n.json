@@ -1,0 +1,41 @@
+{
+  "execucao": 1,
+  "status": "success",
+  "nos": {
+    "Iniciar verificação": {
+      "status": "success",
+      "duracao_ms": 1,
+      "saida": {}
+    },
+    "Consultar agente Python": {
+      "status": "success",
+      "duracao_ms": 653,
+      "saida": {
+        "pergunta": "Qual é o saldo do PRD-001?",
+        "decisao_llm": "consulta",
+        "rota": "consulta",
+        "codigo": "PRD-001",
+        "chamadas_api": 1,
+        "http": 200,
+        "produto": {
+          "codigo": "PRD-001",
+          "nome": "Mouse sem fio",
+          "quantidade_atual": 5,
+          "estoque_minimo": 10,
+          "unidade": "un"
+        },
+        "situacao": "baixo",
+        "resposta": "PRD-001 · Mouse sem fio. Saldo: 5 un. Mínimo: 10 un. Estoque baixo. Faltam 5 un para atingir o mínimo."
+      }
+    },
+    "Preparar triagem": {
+      "status": "success",
+      "duracao_ms": 23,
+      "saida": {
+        "prioridade": "revisar reposição",
+        "codigo": "PRD-001",
+        "justificativa": "PRD-001 · Mouse sem fio. Saldo: 5 un. Mínimo: 10 un. Estoque baixo. Faltam 5 un para atingir o mínimo."
+      }
+    }
+  }
+}
